@@ -1,0 +1,4 @@
+Scrapy==2.19.0
+elasticsearch >= 9, < 10
+openai >= 1.40, < 4
+python-dotenv >= 1, < 2

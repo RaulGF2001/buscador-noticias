@@ -1,0 +1,22 @@
+[
+  {"id": "C1",  "consulta": "MacBook Pro táctil",
+   "necesidad": "Noticias sobre el MacBook Pro con pantalla táctil."},
+  {"id": "C2",  "consulta": "precio iPad mini OLED",
+   "necesidad": "Precio del nuevo iPad mini con pantalla OLED."},
+  {"id": "C3",  "consulta": "cierre de BioWare",
+   "necesidad": "El cierre del estudio BioWare por EA y sus consecuencias."},
+  {"id": "C4",  "consulta": "GTA 6",
+   "necesidad": "Artículos cuyo tema principal es el videojuego GTA 6."},
+  {"id": "C5",  "consulta": "iPhone Duo",
+   "necesidad": "Artículos cuyo tema principal es el iPhone plegable iPhone Duo."},
+  {"id": "C6",  "consulta": "subida de precio Galaxy S26",
+   "necesidad": "La subida de precio de los Samsung Galaxy S26."},
+  {"id": "C7",  "consulta": "instalar Windows 11 sin cuenta de Microsoft",
+   "necesidad": "Cómo instalar Windows 11 sin cuenta en línea de Microsoft, o el bloqueo de ese truco."},
+  {"id": "C8",  "consulta": "coche eléctrico autonomía", "categoria": "Movilidad y energía",
+   "necesidad": "Coches eléctricos o híbridos enchufables: modelos, compra, carga o autonomía."},
+  {"id": "C9",  "consulta": "¿Qué ha anunciado Apple para el hogar inteligente?",
+   "necesidad": "Productos que Apple ha anunciado para el hogar inteligente (evento 'Welcome home')."},
+  {"id": "C10", "consulta": "malware en Android",
+   "necesidad": "Malware o apps maliciosas que afectan a móviles Android."}
+]

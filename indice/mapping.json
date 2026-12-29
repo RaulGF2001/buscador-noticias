@@ -1,0 +1,45 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "filter": {
+        "es_stop":    { "type": "stop",    "stopwords": "_spanish_" },
+        "es_stemmer": { "type": "stemmer", "language": "light_spanish" },
+        "es_sinonimos": {
+          "type": "synonym_graph",
+          "synonyms": [
+            "gta 6, gta vi, grand theft auto vi",
+            "ia, inteligencia artificial"
+          ]
+        }
+      },
+      "analyzer": {
+        "es_texto": {
+          "tokenizer": "standard",
+          "filter": ["lowercase", "es_stop", "es_stemmer"]
+        },
+        "es_busqueda": {
+          "tokenizer": "standard",
+          "filter": ["lowercase", "es_sinonimos", "es_stop", "es_stemmer"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id":        { "type": "keyword" },
+      "titulo":    { "type": "text", "analyzer": "es_texto", "search_analyzer": "es_busqueda" },
+      "subtitulo": { "type": "text", "analyzer": "es_texto", "search_analyzer": "es_busqueda" },
+      "texto":     { "type": "text", "analyzer": "es_texto", "search_analyzer": "es_busqueda" },
+      "url":              { "type": "keyword" },
+      "sitio":            { "type": "keyword" },
+      "fecha":            { "type": "date" },
+      "categoria":        { "type": "keyword" },
+      "categoria_origen": { "type": "keyword" },
+      "etiquetas":        { "type": "keyword" },
+      "autor":            { "type": "keyword" }
+    }
+  }
+}

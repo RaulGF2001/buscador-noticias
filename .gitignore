@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.env
+datos/*.jsonl
+crawler/*.jsonl
+crawler/*.log
+llm/cache/
+llm/lotes/
+llm/pendientes/
+llm/tokens.csv

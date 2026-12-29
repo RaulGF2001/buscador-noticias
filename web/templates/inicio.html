@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buscador de noticias · RIWS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<main>
+  <header><p class="fuentes">Noticias de tecnología</p><h1>Buscador de noticias</h1></header>
+  <form method="get" role="search">
+    <label for="q">Buscar artículos</label>
+    <div class="consulta">
+      <input id="q" type="search" name="q" required pattern=".*\S.*" placeholder="Palabras clave o frase entre comillas" value="{{ consulta }}">
+      <button>Buscar</button>
+    </div>
+    <div class="filtros">
+      <label>Sitio
+        <select name="sitio"><option value="">Todos los sitios</option>
+          {% for s in sitios %}<option {% if s == sitio %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Categoría
+        <select name="categoria"><option value="">Todas las categorías</option>
+          {% for t in temas %}<option {% if t == categoria %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+  </form>
+  <p id="estado" role="status"></p>
+  <section id="resultados" aria-label="Resultados de búsqueda">
+    {% if error %}<p role="alert">{{ error }}</p>
+    {% elif respuesta is not none %}
+      {% if respuesta.total == 0 %}
+        <h2>Sin resultados</h2><p>Prueba con otras palabras o cambia los filtros.</p>
+      {% else %}
+        <h2>{{ respuesta.total }} {{ 'resultado' if respuesta.total == 1 else 'resultados' }}</h2>
+        {% if pagina == 1 %}
+          <aside id="asistente" aria-label="Respuesta generada">
+            <p>Resumen generado con el LLM de la asignatura a partir de los 3 primeros resultados.</p>
+            <button type="button" id="generar" data-url="{{ url_for('respuesta') }}"
+                    data-q="{{ consulta }}" data-sitio="{{ sitio }}" data-categoria="{{ categoria }}">Generar respuesta</button>
+            <div id="respuesta-ia" aria-live="polite"></div>
+          </aside>
+        {% endif %}
+        {% for r in respuesta.resultados %}
+          <article>
+            <p class="fuentes">{{ r.sitio }} · {{ r.categoria }}</p>
+            <h3><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.titulo }}</a></h3>
+            <p>{{ r.fragmento|safe if r.fragmento else r.texto|truncate(200) }}</p>
+          </article>
+        {% else %}<p>Esta página está fuera del rango de resultados.</p>{% endfor %}
+        <nav aria-label="Paginación">
+          {% if pagina > 1 %}<a href="{{ url_for('inicio', q=consulta, sitio=sitio, categoria=categoria, pagina=pagina-1) }}">Anterior</a>{% endif %}
+          <span>Página {{ pagina }}</span>
+          {% if desde + respuesta.resultados|length < respuesta.total and pagina < 1000 %}<a href="{{ url_for('inicio', q=consulta, sitio=sitio, categoria=categoria, pagina=pagina+1) }}">Siguiente</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endif %}
+  </section>
+</main>
+<script>
+  const estado = document.querySelector('#estado');
+  const resultados = document.querySelector('#resultados');
+  function cargando() {
+    estado.textContent = 'Buscando…';
+    resultados.hidden = true;
+  }
+  document.querySelector('form').addEventListener('submit', cargando);
+  document.querySelector('nav')?.addEventListener('click', evento => {
+    if (evento.target.closest('a') && !evento.ctrlKey && !evento.metaKey && !evento.shiftKey && !evento.altKey) cargando();
+  });
+  window.addEventListener('pageshow', () => {
+    estado.textContent = '';
+    resultados.hidden = false;
+  });
+
+  // Asistente: la API del LLM funciona por lotes, así que se crea el lote y se
+  // pregunta por su estado cada 5 s hasta que la respuesta está lista (~20 s).
+  const generar = document.querySelector('#generar');
+  if (generar) {
+    const caja = document.querySelector('#respuesta-ia');
+    const esperar = ms => new Promise(listo => setTimeout(listo, ms));
+    const mensaje = texto => { caja.replaceChildren(Object.assign(document.createElement('p'), {textContent: texto})); };
+    async function pedir(url, opciones) {
+      const r = await fetch(url, opciones);
+      return r.json();
+    }
+    generar.addEventListener('click', async () => {
+      generar.disabled = true;
+      mensaje('Generando respuesta… suele tardar unos 20 segundos. Mientras tanto puedes revisar los resultados.');
+      const datos = new FormData();
+      for (const campo of ['q', 'sitio', 'categoria']) datos.set(campo, generar.dataset[campo]);
+      try {
+        let r = await pedir(generar.dataset.url, {method: 'POST', body: datos});
+        const inicio = Date.now();
+        while (r.estado === 'procesando' && Date.now() - inicio < 300000) {
+          await esperar(5000);
+          r = await pedir(generar.dataset.url + '/' + r.clave);
+        }
+        if (r.estado === 'lista') caja.innerHTML = r.html;
+        else if (r.estado === 'procesando') mensaje('El LLM sigue trabajando. Vuelve a pulsar el botón dentro de un rato.');
+        else mensaje(r.mensaje || 'No se pudo generar la respuesta.');
+      } catch {
+        mensaje('No se pudo generar la respuesta. La búsqueda funciona con normalidad.');
+      }
+      generar.disabled = false;
+    });
+  }
+</script>
+</body>
+</html>

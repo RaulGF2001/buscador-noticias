@@ -1,0 +1,16 @@
+{
+  "_nota": "Documentos relevantes por consulta (8 primeros caracteres del id). Juzgados a mano sobre el conjunto de los 10 primeros resultados de ambos modos, leyendo título y texto, según la 'necesidad' de consultas.json. Lo que no aparece se considera no relevante. Revisión: 2026-11-13.",
+  "C1":  ["223ff1b2", "3e5f41a1", "86e5b99c", "09b66f30", "2ff7b57a", "f7026624", "458bf593", "8ef640db", "5b96cb9e", "23e57584"],
+  "C2":  ["cccf1441", "bb1902bc", "cd8700c0"],
+  "C3":  ["f6c52a8a", "7daa5b59", "f4eb7343", "fa7f9d7c"],
+  "C4":  ["be164aea", "0f3a01c7", "fba90eaa", "bae0e8d8", "4e0a9f9d", "e3f6518c", "8f60721f", "94474d42",
+          "d3cf9294", "f1690f15", "317f076d", "b2f9b210", "4273752a", "31825ee7"],
+  "C5":  ["65c1e267", "9e654c4e", "e86c01f4", "481b85e2", "e40ae753", "6040aa84", "22c8d749", "d920c641",
+          "a685bb31", "1551f69a"],
+  "C6":  ["458f7b15"],
+  "C7":  ["8b666372"],
+  "C8":  ["a5875080", "d7557e02", "61da9cb5", "8dffc6ca", "0c32a562", "01c3159e", "564e3121", "07363c7e",
+          "87b6c4b2", "dd070b62", "75797adb", "eaa28aec", "6707ddc4", "fed6aaed"],
+  "C9":  ["1f297a94", "ae8b863f", "677e47cf", "6e087c02"],
+  "C10": ["8574396f"]
+}
